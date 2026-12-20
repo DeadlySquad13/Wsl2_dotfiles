@@ -1,0 +1,21 @@
+session: HomeServer__HomeAssistant
+
+root: ~/.bookmarks/shared-projects/ChronoIndex/2026/ConvPlatProv-HomeServer__HomeAssistant
+
+windows:
+  - name: main
+    layout: main-vertical
+    commands:
+      - make dhcp-start
+    panes:
+      - type: horizontal
+        commands:
+          - ranger
+  - name: NikolaiGogol
+    layout: main-vertical
+    commands:
+      - cd ./@NikolaiGogol
+  - name: PersonalLentServers%Russian_dotfiles.bootstrap
+    layout: main-vertical
+    commands:
+      - cd ~/.bookmarks/shared-projects/ChronoIndex/2026/PersonalLentServers%Russian_dotfiles.bootstrap
