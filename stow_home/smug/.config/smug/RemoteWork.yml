@@ -3,13 +3,28 @@ session: RemoteWork
 root: ~/Projects/--professional
 
 windows:
+  - name: ai
+    manual: false
+    layout: main-vertical
+    commands:
+      - smug start AiAssistance_agents
+      - smug start ConvPlatProv__AiAssistance
+      - smug switch RemoteWork
+      - cd "rut Rutube_system/ai-" && vi-dev
+
   - name: remote
     manual: false
     layout: main-vertical
     # TODO: Maybe add nomachine and ssh too
-    # TODO: Open work browser profile too.
     commands:
       - deskflow &
+      # Open work profile
+      - vivaldi "--profile-directory=Profile 2" &
+      # Open ExpressChat PWA. See `~/.local/share/applications/` for vivaldi
+      # pwa desktop files.
+      - vivaldi "--profile-directory=Profile 2" --app-id=kdpgkcodgnndbndhebmgpaeilpkanlll &
+      # Go to remote ssh mount. If ssh is not available, fallback to parent dir.
+      - (cd /zsalt/shared-/@creamsoda/Projects_remote && ranger) || cd /zsalt/shared-/@creamsoda/Projects
 
   - name: kbn
     layout: main-vertical
@@ -17,3 +32,11 @@ windows:
       - cd kbn/rut\ Rutube_system
       - ranger
 
+  - name: meetings
+    manual: false
+    layout: main-vertical
+    commands:
+      - cd /home/ds13/_videos/-work/
+    panes:
+      - commands:
+        - obs &
