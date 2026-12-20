@@ -1,0 +1,95 @@
+session: MemoryMonitoring
+
+root: ~
+
+# Each window/pane only runs a script from Debugging&Monitoring_utils/.
+#
+# The location is assigned from the variable passed to smug on the CLI:
+#
+#   smug start MemoryMonitoring ToolsLocations=path/to/Debugging&Monitoring_utils
+#
+# smug substitutes the passed variable into this yaml text at parse time
+# (given first as a key=value CLI argument, then falling back to the
+# environment of the smug process itself). Note — smug's substitution has
+# no default syntax: when the variable is NOT passed, smug leaves the
+# variable name 'ToolsLocations' literally in its place (an invalid dir)
+# and panes will fail with an obvious command-not-found. Passing an EMPTY
+# value is supported on purpose:
+#   ToolsLocations=
+# which makes the pane shell fall through to the FALLBACK below.
+#
+# The default location is defined ONCE, by the FALLBACK env var; the
+# commands only reference it. smug expands HOME in that value at parse
+# time, so the fallback is a concrete path by the time panes start.
+#
+# The $$ (doubled dollar) in the commands is smug-substitution escaping:
+# smug expands every $ in this file at parse time, doubling produces a
+# single $ that survives into the pane, where the shell resolves
+# MONITORING_UTILS_DIR_OVERRIDE (the CLI value) or its FALLBACK. The &
+# in the directory name is quoted INSIDE the shell command text (not as
+# YAML qu,oting): smug passes commands to the shell verbatim.
+
+env:
+  MONITORING_UTILS_DIR: "$HOME/.bookmarks/home-scripts/Debugging&Monitoring_utils"
+  MONITORING_UTILS_DIR_OVERRIDE: "${ToolsLocations}"
+
+windows:
+  - name: pressure
+    layout: main-vertical
+    commands:
+      - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/system-memory-pressure.sh"'
+    panes:
+      - type: horizontal
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/paging-io-activity.sh"'
+      - type: horizontal
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/process-overview-btop.sh"'
+
+  - name: kernel-zfs
+    layout: main-horizontal
+    commands:
+      - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/kernel-slab-allocation.sh"'
+    panes:
+      - type: vertical
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/zfs-arc-activity.sh"'
+      - type: horizontal
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/zfs-kernel-memory-summary.sh"'
+
+  - name: consumers
+    layout: main-horizontal
+    commands:
+      - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/systemd-cgroup-consumers.sh"'
+    panes:
+      - type: vertical
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/rootless-docker-containers.sh"'
+      - type: horizontal
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/privileged-docker-containers.sh"'
+
+  - name: paging
+    layout: tiled
+    commands:
+      - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/memory-utilization-sar.sh"'
+    panes:
+      - type: horizontal
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/swap-capacity-sar.sh"'
+      - type: vertical
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/swap-traffic-sar.sh"'
+      - type: horizontal
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/memory-pressure-stalls-sar.sh"'
+
+  - name: processes
+    layout: main-vertical
+    commands:
+      - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/per-process-paging-pidstat.sh"'
+    panes:
+      - type: horizontal
+        commands:
+          - '"$${MONITORING_UTILS_DIR_OVERRIDE:-$$MONITORING_UTILS_DIR}/largest-process-swap-users.sh"'
