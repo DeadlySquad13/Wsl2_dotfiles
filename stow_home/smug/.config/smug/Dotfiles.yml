@@ -2,6 +2,10 @@ session: Dotfiles
 
 root: ~/.bookmarks/
 
+default_windows:
+  - Unix_dotfiles
+  - dotfiles
+
 windows:
   - name: Unix_dotfiles
     root: ~/.bookmarks/Unix_dotfiles
@@ -12,7 +16,10 @@ windows:
   - name: NeoVim_config (dev)
     root: ~/.bookmarks/shared-configs/NeoVim_config
 
-  - name: Wsl2_dotfiles (stage / dev)
+  - name: Wsl2_dotfiles (dev)
+    root: ~/.bookmarks/shared-configs/Wsl2_dotfiles
+
+  - name: Wsl2_dotfiles (stage / prod)
     root: ~/.bookmarks/shared-configs/Unix_dotfiles/modules/home/apps/cli-utility/Wsl2_dotfiles
 
   - name: dotfiles

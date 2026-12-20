@@ -10,4 +10,4 @@ windows:
   - name: server
     layout: main-vertical
     commands:
-      - sct u S docker && make start-llm-container
+      - i llm.start-llm-container
