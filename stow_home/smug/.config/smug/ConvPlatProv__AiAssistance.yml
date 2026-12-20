@@ -1,0 +1,26 @@
+session: ConvPlatProv__AiAssistance
+
+root: ~/.bookmarks/shared-projects/--personal/StratoFrame__/ConvPlatProv__/@darkGreen/@tangerineDream
+
+windows:
+  - name: server (darkGreen-tangerineDream)
+    layout: main-vertical
+    # Was `i llm.connect-conv-plat-prov-container-inner-expect --system-name="darkGreen-tangerineDream"` for idempotency
+    # but I didn't like startup time and network load.
+    # TODO: Add a script that determines if we need a switch.
+    commands:
+      - i llm.start-conv-plat-prov-container --system-name="darkGreen-tangerineDream"
+        && i llm.connect-conv-plat-prov-container --system-name="darkGreen-tangerineDream"
+        || echo "Recreate container 'make -f Makefile.launcher up-recreate-darkGreen-tangerineDream'"
+
+  - name: server (darkGreen-tangerineDream-green)
+    layout: main-vertical
+    commands:
+      - i llm.start-conv-plat-prov-container --system-name="darkGreen-tangerineDream-green"
+        && i llm.connect-conv-plat-prov-container --system-name="darkGreen-tangerineDream-green"
+        || echo "Recreate container 'make -f Makefile.launcher up-recreate-darkGreen-tangerineDream-green'"
+
+  - name: dev
+    layout: main-vertical
+    commands:
+      - br
