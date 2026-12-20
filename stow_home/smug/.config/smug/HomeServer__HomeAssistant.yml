@@ -6,7 +6,10 @@ windows:
   - name: main
     layout: main-vertical
     commands:
-      - make dhcp-start
+      # INFO: Deprecated makefile target now that we have SaltLabRouter at
+      # @salt configured via PersonalLentServers%Russian_dotfiles.bootstrap.
+      # - make dhcp-start
+      - br
     panes:
       - type: horizontal
         commands:
